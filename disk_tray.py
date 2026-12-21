@@ -110,6 +110,8 @@ def open_in_filemanager(path):
 def is_skip_mountpoint(mp):
     if not mp:
         return False
+    if mp.startswith("/run/media/"):
+        return False
     if mp in SKIP_MOUNTPOINTS:
         return True
     # lsblk reports swap partitions/zram as '[SWAP]'
